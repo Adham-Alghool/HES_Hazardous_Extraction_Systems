@@ -123,8 +123,8 @@ Material:
     - _TransparentWritingMotionVec: 0
     - _TransparentZWrite: 0
     - _UseShadowThreshold: 0
-    - _WarpPatternSize: 0.03
-    - _WarpSpeed: 106
+    - _WarpPatternSize: 0.07
+    - _WarpSpeed: 200
     - _X_BendSpeed: 1
     - _X_Destabilization: 5
     - _Y_BendSpeed: 1

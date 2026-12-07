@@ -1,10 +1,19 @@
 Game Design Plan (Rough Draft):
 
-Premise: Player is a blue-collar, expendable asteroid miner for the Shergeo Company. They must meet a certain quota every in-game day, or they are left unable to dock, suffocate, and die. Keep in mind: This game should be friendly for HOTAS users. While this game will be a PC game and we expect the user to have a mouse (to at least use the monitor), we should minimize the need to use the mouse (and allow the monitor to be keybindable anyway). (This is why many features rely on the radar rather than mouse control).
+Premise: The player is a blue-collar, expendable asteroid miner for the Shergeo Company. They must meet a certain quota every in-game day, or they are left unable to dock, suffocate, and die. Keep in mind: This game should be friendly for HOTAS users. While this game will be a PC game and we expect the user to have a mouse (to at least use the monitor), we should minimize the need to use the mouse (and allow the monitor to be keybindable anyway). (This is why many features rely on the radar rather than mouse control).
+
+Distinct Ship Modes:
+
+Navigation Mode (Default): Warps are allowed. Player can move. HUD symbology is dedicated to navigational information such as engine state, speed, current waypoint, selected scanned asteroid, can scan asteroids, etc.
+Radar Operation Mode (ROM): Warps are not allowed. Speed and size filters are shown and available. Vertical scan box is shown. Depending on what is locked, will auto switch to these 2 other modes:
+
+Mining Mode: HUD is dedicated to all mining-relevant information. LPAS is available. Filter switch just does ore/fragment analysis. Mining mode cannot be enabled while locked to a non-asteroid.
+Combat Mode: HUD is dedicated to all combat-relevant information, such as munitions.
+
 
 Movement:
 
-ACCELERATION: If the ship is halted, there will be a small delay (at most 500 ms) where the engine "warms up". After that, add a massive initial "kick" as engines fire, and then add small continuous thrust. No max speed. Induce system/hull failures at "overspeeds". MOMENTUM: Ship retains linear momentum at all times. Angular momentum is damped and will stop if inputs cease. So, close to Newtonian. ROTATION: Using keyboard or mouse, player can orient ship in any direction, with a speed cap of course. DECELLERATION: If no throttle is detected, and a "halt" key is pressed, play heavy thruster sound effects and camera shake as the ship rapidly tries to slow down in a physically possible fashion.
+ACCELERATION: If the ship is halted, there will be a small delay (at most 500 ms) where the engine "warms up". After that, add a massive initial "kick" as engines fire, and then add small continuous thrust. No max speed. Induce system/hull failures at "overspeeds". MOMENTUM: Ship retains linear momentum at all times. Angular momentum is damped and will stop if inputs cease. So, close to Newtonian. ROTATION: Using the keyboard or mouse, the player can orient the ship in any direction, with a speed cap of course. DECELERATION: If no throttle is detected, and a "halt" key is pressed, play heavy thruster sound effects and camera shake as the ship rapidly tries to slow down in a physically possible fashion.
 
 Navigation:
 
@@ -21,17 +30,34 @@ Wrecks must be locked via radar, and the information needs to be "decrypted" and
 
 Radar:
 
-The player's radar should have 3 distinct modes:
+Passive (Always on): Radar sweeps occasionally. Every 5 seconds, the closest enemy in front of you (if within range) gets highlighted/pinged. Can be combined with voice warning: "Warning. Armed Vessel Nearby".
+Target Switch: Automatically locks the closest "radar-sensitive" target in front of the player, with a speed filter (Like PD radars).
+Speed Filter Switch: Changes the speed filter from 0 to some value, so it only locks moving targets.
+When a target gets locked, the radar switches to a different relevant mode.
 
-Passive (Always on): Radar sweeps occasionally. Every 5 seconds, the closest enemy in front of you (if within range) gets highlighted/pinged. Can be combined with voice warning: "Warning. Armed Vessel Nearby" SCAN: Select 1 and only 1 resource from a screen. A visual scan sweeps across the world in front of the player. All asteroids containing the designated target are briefly pinged/highlighted. Each scan alerts every enemy that gets scanned. "TYPE-X" is listed as an available resource, but no specific Type is scannable. DOG SWITCH: Scan in a small vertical zone in front of the nose. Anything moving 5 km/h or faster that the radar scans is locked immediately. STILL SWITCH: Scan in a small vertical zone in front of the nose. Anything moving slower than 5 km/h gets locked immediately.
+Scanner:
 
-(For both switches, can just do a boxcast, filter by speed, and find closest target.)
+Select 1 and only 1 resource from a screen. A visual scan sweeps across the world in front of the player. All asteroids containing the designated target are briefly pinged/highlighted. Each scan alerts every enemy that gets scanned. "TYPE-X" is listed as an available resource, but no specific Type is scannable.
+
+Analyzer:
+
+With a single button, shows a visual blue wave overlay on the selected target, and analyzes an asteroid or a single fragment's composition. (Show data on HUD, most likely, so monitor is still free).
 
 Laser:
 
-Laser has 1 second charge up after being held down. After charging, the laser cannon fires and begins shaking. Flames and sparks at impact point. Every tick (Maybe once every 5 seconds), a piece of ore breaks off. Individual ore cannot be locked by radar (but should be able to be scanned).
+After an asteroid is locked, you have access to a "laser precision adjustment system" (LPAS). We can bind this to D-Pad / Arrow Keys / Hat Switches. The laser can be manually aimed to point at a specific point. 
+The laser cannot be aimed outside of the target's bounds. This will be necessary for the first phase, where the asteroid must be fractured. The laser must melt different parts of the asteroid. If the same point
+gets damaged too much before the asteroid is fractured, it will cause an irreversible catastrophic rapid exothermic chain reaction within the asteroid. We can treat the laser like an invisible airbrush, and watch for a pixel's value reaching the value of 1 (which indicates critical state). After the asteroid is fractured, each fragment is assigned an ore type depending on the asteroid's composition, and each fragment must be dislodged through heat. Fragments cannot be locked by the radar at all. They are auto-selected (which can be switched with a button) for the tractor beam. Each fragment has only one ore (derived from the main cluster's stored ore composition), its own health value (for dislodge progress), and a "stored energy" value (which will grow with the laser's heat, and shrink without it). Once its stored energy reaches a critical state (dependent on its health and ore), it explodes the entire cluster. To signify an ore is reaching a critical state, particles will emerge from the fragment (electrical arcs, sparks, steam, etc), with frequency and intensity growing as it approaches said state. The cluster itself will also have its own thresholds and stored energy value, so continuous laser usage on different fragments can still cause an explosion. Once an asteroid is fragmented, each fragment can be given a quick scan to read out which ore it is. While fragments / the cluster do lose stored energy when not being heated, it will never go back down to 0 or its previous value, because laser usage also increases the floor that the rock can cool down to. This way, an asteroid can become dangerous even if it hasn't been fully dismantled yet, so the player will have to prioritize which ores they actually want from the entire asteroid.
 
-Laser Intensity can be changed from 0 - 100%. Higher intensity increases mining speed. Higher intensity can also put a healthier ore into a critical state much faster. Higher intensities can also destroy ore before it falls off. Lower intensities damage the asteroid without actually causing any ore to break off.
+Single-ore asteroids should fragment and dislodge immediately upon the first fracture, to prevent the task from becoming tedious for common/useless ores.
+
+LPAS aiming is indicated with a HUD symbol. A bounding box may also be shown. We will not use bounding boxes to determine where the laser can reach (because asteroids can be irregularly shaped). We will simply check whether or not the requested input for the laser's targeted position would still be hitting the asteroid, and approve/reject the input accordingly.
+
+The laser has a 1-second charge-up after being held down. After charging, the laser cannon fires and begins shaking. Flames and sparks at the impact point. Every tick (Maybe once every 5 seconds), a piece of ore breaks off. Individual ore cannot be locked by radar (but should be able to be scanned).
+
+Laser Intensity can be changed from setting 0 to setting 5. Higher intensity increases mining speed. Higher intensity can also put a healthier ore into a critical state much faster. Higher intensities above the correct one will destroy ore before it falls off. Lower intensities damage the asteroid without actually causing any ore to break off. Each ore has its own needed laser setting, which is auto-set upon fragment scan. This is purely for immersive gameplay. This is hardly a meaningful player decision. Fragment scanning should also be instantaneous with an easy keybind.
+
+Difficulty scaling can be handled with ore complexity (smaller ore counts, homogenous required laser settings, larger health and energy pools, etc).
 
 Tractor Beam: Will auto-lock to the closest piece of free ore. Should be able to switch the selected ore via UI. After firing, the ore gets pulled in. Once close enough, it disappears and is added to inventory with some sort of indicator.
 
@@ -167,7 +193,7 @@ Can happen if the engine is pushed too hard or after damage is taken. Player mus
 
 POST SHERGEO CHANGES:
 
-The STILL switch gets removed because it starts with the letter S, and The Union hates Shergeo. All asteroids now must be moving to be locked. The player will be given proximity fused rockets to cause asteroids to move. This will also damage them. Spawning takes place as a cutscene from their Mothership. Not undocking from a Shergeo space station. The waypoint they spawn you at may or may not be a place you have never downloaded. It can be completely random. Instead of needing to meet a quota, you just mine as much as you can. Progress at this point is measured based on a "Grand Quota" (Based on how many radioactive materials you gather over a series of days). However, meeting a daily quota will earn you rewards, like "Repair Stamps" for free repairs. Ads are also based on grand-quota progress. To end a run, call the mothership. This will alert every nearby MISSILEBOT, as it takes 2 minutes for the mothership to arrive. If oxygen reaches 2.5 minutes, automatically call the mothership. The player must actually dock with the mothership for the day to complete.
+The Speed Filter switch gets removed because it starts with the letter S, and The Union hates Shergeo. All asteroids now must be moving to be locked, because it was removed while the filter was still on. The player will be given proximity fused rockets to cause asteroids to move. This will also damage them. Spawning takes place as a cutscene from their Mothership. Not undocking from a Shergeo space station. The waypoint they spawn you at may or may not be a place you have never downloaded. It can be completely random. Instead of needing to meet a quota, you just mine as much as you can. Progress at this point is measured based on a "Grand Quota" (Based on how many radioactive materials you gather over a series of days). However, meeting a daily quota will earn you rewards, like "Repair Stamps" for free repairs. Ads are also based on grand-quota progress. To end a run, call the mothership. This will alert every nearby MISSILEBOT, as it takes 2 minutes for the mothership to arrive. If oxygen reaches 2.5 minutes, automatically call the mothership. The player must actually dock with the mothership for the day to complete.
 
 After the grand quota is over, we initiate the ending
 

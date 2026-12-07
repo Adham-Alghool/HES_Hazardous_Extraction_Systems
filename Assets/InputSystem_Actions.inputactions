@@ -47,7 +47,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Attack",
+                    "name": "MainTrigger",
                     "type": "Button",
                     "id": "6c2ab1b8-8984-453a-af3d-a3c78ae1679a",
                     "expectedControlType": "",
@@ -57,12 +57,22 @@
                     "priority": 0
                 },
                 {
-                    "name": "Interact",
+                    "name": "TargetSwitch",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Hold",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SpeedFilterSwitch",
+                    "type": "Button",
+                    "id": "50ae011c-a1bc-43a3-80be-19401ae07ff5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
                 },
@@ -290,7 +300,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "Attack",
+                    "action": "MainTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -301,7 +311,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Attack",
+                    "action": "MainTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -312,7 +322,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Touch",
-                    "action": "Attack",
+                    "action": "MainTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -323,7 +333,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Joystick",
-                    "action": "Attack",
+                    "action": "MainTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -334,7 +344,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "XR",
-                    "action": "Attack",
+                    "action": "MainTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -345,7 +355,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Attack",
+                    "action": "MainTrigger",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -466,7 +476,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Interact",
+                    "action": "TargetSwitch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -477,7 +487,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Interact",
+                    "action": "TargetSwitch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -555,6 +565,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Halt",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1867948c-fc0a-4cb8-9d0a-d2c14a73b463",
+                    "path": "<Keyboard>/equals",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "SpeedFilterSwitch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

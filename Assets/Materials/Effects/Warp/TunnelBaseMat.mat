@@ -70,7 +70,7 @@ Material:
     - _AlphaDstBlend: 0
     - _AlphaSrcBlend: 1
     - _BaseHeightOffsetFromCenter: -100
-    - _BendStrength: 1.95
+    - _BendStrength: 3.18
     - _BlendMode: 0
     - _ConservativeDepthOffsetEnable: 0
     - _CullMode: 0
@@ -82,14 +82,14 @@ Material:
     - _DoubleSidedNormalMode: 2
     - _DstBlend: 0
     - _DstBlend2: 0
-    - _EmissionDecay: 25
+    - _EmissionDecay: 5.1
     - _EmissionStrength: 1000
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
     - _FarEndRadius: 0.44
     - _Height: 200
-    - _Magnitude: 15
+    - _Magnitude: 37.2
     - _MaterialID: 1
     - _MaterialTypeMask: 2
     - _OpaqueCullMode: 2
@@ -113,7 +113,7 @@ Material:
     - _StencilWriteMaskMV: 43
     - _SupportDecals: 1
     - _SurfaceType: 0
-    - _SwingSpeed: 5
+    - _SwingSpeed: 2
     - _TransmissionEnable: 1
     - _TransparentBackfaceEnable: 0
     - _TransparentCullMode: 2
@@ -123,8 +123,8 @@ Material:
     - _TransparentWritingMotionVec: 0
     - _TransparentZWrite: 0
     - _UseShadowThreshold: 0
-    - _WarpPatternSize: 0.07
-    - _WarpSpeed: 200
+    - _WarpPatternSize: 0.03
+    - _WarpSpeed: 280
     - _X_BendSpeed: 1
     - _X_Destabilization: 5
     - _Y_BendSpeed: 1

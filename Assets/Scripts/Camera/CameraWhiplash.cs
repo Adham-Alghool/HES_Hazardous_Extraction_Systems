@@ -31,8 +31,8 @@ public class CameraWhiplash : MonoBehaviour
         lastShipVelocity = game.velocity;
     }
 
-    // Update, not FixedUpdate: the head moves every rendered frame, so no stutter.
-    // Not LateUpdate either: we need to be done before Cinemachine reads the target.
+    // Update: the head moves every RENDERED frame, so no stutter.
+    // Not LateUpdate because we need to be done before Cinemachine reads the target.
     void Update()
     {
         // How much the ship's velocity changed since last frame, in the ship's own axes.

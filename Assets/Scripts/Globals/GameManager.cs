@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -50,5 +52,27 @@ public class GameManager : MonoBehaviour
 
         velocity_last_frame = velocity;
         speed_last_frame = speed;
+    }
+
+    // Universal helpers
+
+    // Returns whichever candidate collider is closest to 'from' and passes 'isValid' (or null if none do).
+    // Distance is to the nearest edge of each collider's bounding box, so a big rock's near side counts, not its center.
+    public static Collider ClosestObject(Vector3 from, IEnumerable<Collider> candidates, Func<Collider, bool> isValid = null)
+    {
+        Collider closest = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Collider candidate in candidates)
+        {
+            if (candidate == null) continue; // destroyed objects can still be sitting in a list
+            float distance = Vector3.Distance(from, candidate.ClosestPointOnBounds(from));
+            if (distance < closestDistance && (isValid == null || isValid(candidate)))
+            {
+                closest = candidate;
+                closestDistance = distance;
+            }
+        }
+        return closest;
     }
 }

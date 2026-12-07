@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Rendering;
 
 public class HUDManager : MonoBehaviour
 {
@@ -10,15 +11,26 @@ public class HUDManager : MonoBehaviour
     [SerializeField] TextMeshPro SpeedIndicator;
     [SerializeField] TextMeshPro EngineIndicator;
 
+    [Header("BOUNDS")]
+    [SerializeField] Transform bottomLeftCorner;
+    [SerializeField] Transform topRightCorner;
+
+    [Header("MATERIALS")]
+    [SerializeField] Material HUDSymbolMat;
+    [SerializeField] Material HUDTextMat;
+
     private GameManager gameManager;
 
     float ArrowLoadingBarTimer = 0f;
     int ArrowLoadingBarCount = 0;
 
+    Camera mainCam;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gameManager = GameManager.Instance;
+        mainCam = Camera.main;
     }
 
     private void OnEnable()
@@ -28,6 +40,8 @@ public class HUDManager : MonoBehaviour
         PlayershipMovement.whileBurning += ShowBurn;
         PlayershipMovement.whileHalting += ShowHalting;
         PlayershipMovement.finishedHalting += ClearHaltArrows;
+
+        RenderPipelineManager.beginCameraRendering += UpdateMaterialPositionValues; // Values need to change before anything renders.
     }
 
     // Update is called once per frame
@@ -66,8 +80,8 @@ public class HUDManager : MonoBehaviour
     {
         int incrementsToUse = Mathf.FloorToInt(progressNormalized * maxIncrements);
 
-        string startOfMessage = new string('>', incrementsToUse);
-        string endOfMessage = new string('<', incrementsToUse);
+        string startOfMessage = "";
+        string endOfMessage = new string('*', incrementsToUse);
 
         return startOfMessage + Message + endOfMessage;
     }
@@ -83,9 +97,19 @@ public class HUDManager : MonoBehaviour
             if (ArrowLoadingBarCount > maxArrows) ArrowLoadingBarCount = 0;
         }
 
-        string left = new string('>', ArrowLoadingBarCount);
-        string right = new string('<', ArrowLoadingBarCount);
+        string left = "";
+        string right = new string('*', ArrowLoadingBarCount);
         return left + message + right;
+    }
+
+    void UpdateMaterialPositionValues(ScriptableRenderContext context, Camera camera)
+    {
+        if (camera != mainCam) return; // the Scene view camera fires this too
+
+        HUDSymbolMat.SetVector("_BottomLeft", camera.WorldToViewportPoint(bottomLeftCorner.position));
+        HUDSymbolMat.SetVector("_TopRight", camera.WorldToViewportPoint(topRightCorner.position));
+        HUDTextMat.SetVector("_BottomLeft", camera.WorldToViewportPoint(bottomLeftCorner.position));
+        HUDTextMat.SetVector("_TopRight", camera.WorldToViewportPoint(topRightCorner.position));
     }
 
     private void OnDisable()
@@ -95,5 +119,7 @@ public class HUDManager : MonoBehaviour
         PlayershipMovement.whileBurning -= ShowBurn;
         PlayershipMovement.whileHalting -= ShowHalting;
         PlayershipMovement.finishedHalting -= ClearHaltArrows;
+
+        RenderPipelineManager.beginCameraRendering -= UpdateMaterialPositionValues;
     }
 }
